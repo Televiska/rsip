@@ -169,13 +169,13 @@ pub mod tokenizer {
 
             let (rem, (_, name, value)) = tuple((
                 tag(";"),
-                take_while(I::is_token), //rfc3261 includes other chars as well, needs fixing..
+                take_while(I::is_token),
                 opt(map(
                     tuple((
                         tag("="),
                         alt((
                             recognize(delimited(tag("\""), take_until("\""), tag("\""))),
-                            take_while(I::is_token),
+                            take_while(I::is_param_value),
                         )),
                     )),
                     |t| t.1,
